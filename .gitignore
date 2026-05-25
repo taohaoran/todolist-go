@@ -1,0 +1,31 @@
+# Binaries
+/tmp/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+server
+
+# Test binary
+*.test
+
+# Go workspace
+go.work
+
+# Data
+data/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Frontend dependencies
+web/node_modules/
+web/dist/
+
+# OS
+.DS_Store
+Thumbs.db
