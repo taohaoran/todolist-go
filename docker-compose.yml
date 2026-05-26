@@ -1,4 +1,22 @@
 services:
+  db:
+    image: postgres:17-alpine
+    container_name: todolist-db
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=todolist
+      - POSTGRES_PASSWORD=todolist
+      - POSTGRES_DB=todolist
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U todolist"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
   backend:
     build:
       context: .
@@ -6,10 +24,16 @@ services:
     container_name: todolist-backend
     environment:
       - SERVER_PORT=8088
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=todolist
+      - DB_PASSWORD=todolist
+      - DB_NAME=todolist
+      - DB_SSLMODE=disable
       - JWT_SECRET=change-me-in-production
-      - DB_PATH=/data/todolist.db
-    volumes:
-      - todolist-data:/data
+    depends_on:
+      db:
+        condition: service_healthy
     restart: unless-stopped
 
   frontend:
@@ -24,4 +48,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  todolist-data:
+  pgdata:

@@ -19,7 +19,7 @@ func main() {
 	cfg := config.Load()
 
 	// init database
-	database.Init(cfg.DBPath)
+	database.Init(cfg.DSN())
 
 	// init services
 	authService := service.NewAuthService(cfg)

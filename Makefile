@@ -1,12 +1,20 @@
-.PHONY: run build install-web dev-web clean
+.PHONY: run build install-web dev-web clean db-up db-down
 
-# start backend
+# start backend (requires PostgreSQL on localhost:5432)
 run:
-	go run cmd/server/main.go
+	DB_HOST=localhost go run cmd/server/main.go
 
 # build backend binary
 build:
-	go build -o server cmd/server/main.go
+	CGO_ENABLED=0 go build -ldflags="-s -w" -o server cmd/server/main.go
+
+# start local PostgreSQL for development
+db-up:
+	docker compose up -d db
+
+# stop local PostgreSQL
+db-down:
+	docker compose down
 
 # install frontend dependencies
 install-web:
