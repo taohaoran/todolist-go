@@ -34,14 +34,12 @@ spec:
               cpu: 200m
               memory: 128Mi
           livenessProbe:
-            httpGet:
-              path: /api/v1/login
+            tcpSocket:
               port: 8088
             initialDelaySeconds: 10
             periodSeconds: 15
           readinessProbe:
-            httpGet:
-              path: /api/v1/login
+            tcpSocket:
               port: 8088
             initialDelaySeconds: 5
             periodSeconds: 5
